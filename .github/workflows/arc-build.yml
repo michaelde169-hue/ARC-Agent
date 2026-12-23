@@ -9,7 +9,7 @@ jobs:
       - run: 7z x -y arc-ui-v1.zip
       - uses: pnpm/action-setup@v4
         with:
-          version: 12
+          version: 12.15.0
       - uses: actions/setup-node@v4
         with:
           node-version: 26
