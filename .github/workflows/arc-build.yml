@@ -7,12 +7,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: 7z x -y arc-ui-v1.zip
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 12.15.0
       - uses: actions/setup-node@v4
         with:
           node-version: 26
+      - run: npm install -g pnpm@12.15.0
+        working-directory: ${{ runner.temp }}
+      - run: pnpm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
         working-directory: apps/desktop
@@ -23,4 +23,3 @@ jobs:
           name: ArcAgent-windows
           path: apps/desktop/release/*.zip
           if-no-files-found: error
-        
